@@ -34,4 +34,11 @@ const PRODUCTS = (() => {
 })();
 
 document.getElementById("name").textContent = PROFILE.name;
-document.getElementById("foot").textContent = "© " + PROFILE.name;
+const chibi = size => {
+  const img = el("img", "", "chibi");
+  img.alt = "";
+  img.width = img.height = size;
+  img.src = "chibi.png";
+  return img;
+};
+document.getElementById("foot").append(chibi(64), "© " + PROFILE.name);

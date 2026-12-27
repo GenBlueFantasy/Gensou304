@@ -13,6 +13,7 @@
     series : tên series. Các video ghi tên GIỐNG HỆT nhau sẽ gom thành một ô ở trang chủ.
     cover  : true = tập tiêu biểu, lấy làm ảnh ở trang chủ. Mỗi series chỉ để ở một tập,
              muốn đổi thì chuyển dòng này sang tập khác. Không ghi thì web lấy tập mới nhất.
+    featured : số thứ tự ở mục "Tiêu biểu" đầu trang chủ, số 1 là ô lớn. Bố cục đẹp nhất khi có đủ 6 video.
     team   : ghi đội ngũ riêng cho video đó, bỏ trống thì web tự lấy
              theo khách hàng ở mục TEAMS bên dưới
 
@@ -29,6 +30,16 @@ const TEAMS = {
   "default": "Đội ngũ media 500Bros và các thành viên out-source"
 };
 
+// Các nút lọc ở trang chủ: tên nút, rồi tới những thể loại (type) nằm trong nút đó.
+// Thể loại nào chưa có trong đây thì web tự thêm một nút riêng.
+const FILTERS = {
+  "Recap": ["Event Recap"],
+  "Documentary": ["Documentary"],
+  "Promo & Trailer": ["Promotion Tease", "Match Tease", "Team Teaser", "Trailer", "Opening", "Brand Video"],
+  "Show": ["Show", "Trash Talk"],
+  "Analysis": ["Analysis"]
+};
+
 const VIDEOS = [
   {
     id: "L-eEr3S30lQ",
@@ -36,6 +47,7 @@ const VIDEOS = [
     type: "Event Recap",
     client: "VNG",
     date: "2026-10-17",
+    featured: 2,
     desc: "Recap Games ON: Hải Phòng 2026, lần đầu tiên tuyển thủ Liên Minh Huyền Thoại và Đấu Trường Chân Lý của Giải Vô địch Quốc gia Thể thao Điện tử Việt Nam tranh tài trên cùng một sân khấu."
   },
   {
@@ -89,6 +101,7 @@ const VIDEOS = [
     type: "Show",
     client: "PUBG, KRAFTON",
     date: "2026-06-02",
+    featured: 3,
     series: "Đường Lên Đỉnh PNC 2026",
     cover: true,
     desc: "Tập mở đầu gameshow Đường Lên Đỉnh PNC 2026 cùng các tuyển thủ PUBG hàng đầu Việt Nam."
@@ -256,6 +269,7 @@ const VIDEOS = [
     type: "Event Recap",
     client: "MixiGaming",
     date: "2025-02-08",
+    featured: 5,
     desc: "Video dài hơn 30 phút lưu lại kỷ niệm của Mixicup 2024, phát hành trên kênh MixiGaming."
   },
   {
@@ -325,6 +339,7 @@ const VIDEOS = [
     type: "Promotion Tease",
     client: "VNG",
     date: "2024-08-05",
+    featured: 1,
     desc: "Video quảng bá VCS 2024 Mùa Hè, nhìn lại hơn 10 năm của giải đấu cùng những người đã gắn bó với nó."
   },
   {
@@ -349,6 +364,7 @@ const VIDEOS = [
     type: "Documentary",
     client: "VNG",
     date: "2024-04-28",
+    featured: 4,
     series: "BỪNG SÁNG",
     desc: "Tập 3 của series BỪNG SÁNG, kể lại gần một thập kỷ thi đấu của Levi, từ những ngày đầu khó khăn đến vai trò đội trưởng GAM Esports."
   },
@@ -385,6 +401,7 @@ const VIDEOS = [
     type: "Documentary",
     client: "VNG",
     date: "2024-02-28",
+    featured: 6,
     series: "BỪNG SÁNG",
     cover: true,
     desc: "Tập 2 của series BỪNG SÁNG về SofM, từ tuyển thủ đi rừng đến người dẫn dắt Vikings Esports."

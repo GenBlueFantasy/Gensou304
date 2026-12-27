@@ -6,82 +6,116 @@
 <title>Gensou304 | Video Editor</title>
 <meta name="description" content="Editor với chút tài mọn cùng niềm vui nho nhỏ khi chỉnh sửa/dựng phim">
 <meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gensou304 | Video Editor">
+<meta property="og:description" content="Editor với chút tài mọn cùng niềm vui nho nhỏ khi chỉnh sửa/dựng phim">
+<meta property="og:image" content="https://gensou304.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="intro">
-  <img src="avatar.jpg" width="168" height="168" alt="Ảnh đại diện">
+  <img src="avatar.jpg" width="112" height="112" alt="Ảnh đại diện">
   <h1 id="name"></h1>
   <p id="bio"></p>
 </header>
 
-<div class="bar">
-  <div class="years" id="years" role="group" aria-label="Lọc theo năm"></div>
-  <label>Sắp xếp
-    <select id="sort">
-      <option value="new">Mới nhất trước</option>
-      <option value="old">Cũ nhất trước</option>
-    </select>
-  </label>
-</div>
+<main>
+  <h2>Tiêu biểu</h2>
+  <div class="featured" id="featured"></div>
 
-<main class="grid" id="grid"></main>
+  <h2>Tất cả sản phẩm</h2>
+  <div class="bar">
+    <div class="types" id="types" role="group" aria-label="Lọc theo thể loại"></div>
+    <div class="selects">
+      <select id="year" aria-label="Lọc theo năm"><option value="">Mọi năm</option></select>
+      <select id="sort" aria-label="Sắp xếp theo ngày">
+        <option value="new">Mới nhất trước</option>
+        <option value="old">Cũ nhất trước</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Không có sản phẩm nào thuộc thể loại này trong năm đã chọn.</p>
+</main>
 
 <footer id="foot"></footer>
-<script src="videos.js?v=3"></script>
-<script src="site.js?v=2"></script>
+
+<script src="videos.js?v=4"></script>
+<script src="site.js?v=3"></script>
 <script>
-  document.getElementById("bio").textContent = PROFILE.bio;
+  const $ = id => document.getElementById(id);
+  $("bio").textContent = PROFILE.bio;
 
-  const grid = document.getElementById("grid");
-  const sort = document.getElementById("sort");
-  const years = document.getElementById("years");
-  let year = "";
-
-  const cards = PRODUCTS.map((p, i) => {
-    const count = p.videos.length;
+  const card = (v, name, date, count) => {
     const a = el("a", "", "card");
-    a.href = "video.html?v=" + p.cover.id;
+    a.href = "video.html?v=" + v.id;
     a.target = "_blank";
     a.rel = "noopener";
 
-    const img = thumb(p.cover.id, "maxresdefault");
-    if (i > 5) img.loading = "lazy";
+    const pic = el("div", "", "pic");
+    const img = thumb(v.id, "maxresdefault");
     img.width = 1280; img.height = 720;
+    pic.append(img);
+    if (count > 1) pic.append(el("span", count + " video", "count"));
 
     const info = el("div", "", "info");
     info.append(
-      el("strong", p.name),
-      el("span", p.cover.type),
-      el("span", "Khách hàng: " + p.cover.client),
-      el("span", showDate(p.date))
+      el("strong", name),
+      el("span", v.type + " · " + showDate(date)),
+      el("span", "Khách hàng: " + v.client)
     );
-
-    a.append(img);
-    if (count > 1) a.append(el("span", count + " video", "count"));
-    a.append(info);
-    return { node: a, years: new Set(p.videos.map(v => v.date.slice(0, 4))) };
-  });
-
-  const render = () => {
-    const list = cards.filter(c => !year || c.years.has(year)).map(c => c.node);
-    if (sort.value === "old") list.reverse();
-    grid.replaceChildren(...list);
-    [...years.children].forEach(b => b.setAttribute("aria-pressed", b.value === year));
+    a.append(pic, info);
+    return a;
   };
 
-  ["", ...new Set(cards.flatMap(c => [...c.years]))].sort((a, b) => !a ? -1 : !b ? 1 : b - a).forEach(y => {
-    const b = el("button", y || "Tất cả");
-    b.type = "button";
-    b.value = y;
-    b.onclick = () => { year = y; render(); };
-    years.append(b);
+  // Tiêu biểu: từng video riêng, không gom theo series
+  $("featured").append(...VIDEOS.filter(v => v.featured)
+    .sort((a, b) => a.featured - b.featured)
+    .map(v => card(v, v.title, v.date)));
+
+  // Tất cả sản phẩm
+  const filterOf = type => Object.keys(FILTERS).find(k => FILTERS[k].includes(type)) || type;
+  const items = PRODUCTS.map(p => {
+    const node = card(p.cover, p.name, p.date, p.videos.length);
+    node.querySelector("img").loading = "lazy";
+    return {
+      node,
+      types: new Set(p.videos.map(v => filterOf(v.type))),
+      years: new Set(p.videos.map(v => v.date.slice(0, 4)))
+    };
   });
-  sort.onchange = render;
+  let type = "";
+
+  const render = () => {
+    const year = $("year").value;
+    const list = items
+      .filter(i => (!type || i.types.has(type)) && (!year || i.years.has(year)))
+      .map(i => i.node);
+    if ($("sort").value === "old") list.reverse();
+    $("grid").replaceChildren(...list);
+    $("empty").hidden = list.length > 0;
+    [...$("types").children].forEach(b => b.setAttribute("aria-pressed", b.value === type));
+  };
+
+  const used = new Set(items.flatMap(i => [...i.types]));
+  ["", ...new Set([...Object.keys(FILTERS), ...used])].filter(t => !t || used.has(t)).forEach(t => {
+    const b = el("button", t || "Tất cả");
+    b.type = "button";
+    b.value = t;
+    b.onclick = () => { type = t; render(); };
+    $("types").append(b);
+  });
+
+  [...new Set(items.flatMap(i => [...i.years]))].sort().reverse()
+    .forEach(y => $("year").append(new Option(y, y)));
+  $("year").onchange = $("sort").onchange = render;
   render();
 </script>
 </body>
