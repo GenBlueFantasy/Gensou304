@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="intro">
@@ -26,7 +26,7 @@
   <p id="bio"></p>
 </header>
 
-<main>
+<main class="page">
   <h2>Tiêu biểu</h2>
   <div class="featured" id="featured"></div>
 
@@ -42,6 +42,7 @@
     </div>
   </div>
   <div class="grid" id="grid"></div>
+  <button class="more" id="more" type="button"></button>
   <p class="empty" id="empty" hidden>Không có sản phẩm nào thuộc thể loại này trong năm đã chọn.</p>
 </main>
 
@@ -52,6 +53,26 @@
 <script>
   const $ = id => document.getElementById(id);
   $("bio").textContent = PROFILE.bio;
+
+  // Rê chuột ngang qua ô để lướt các khung hình của video, như kéo thanh timeline
+  const scrub = (a, pic, id) => {
+    let frames, head;
+    a.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      if (!frames) {
+        frames = [1, 2, 3].map(n => thumb(id, "maxres" + n));
+        frames.forEach(f => f.className = "frame");
+        head = el("i", "", "head");
+        pic.append(...frames, head);
+      }
+      const box = pic.getBoundingClientRect();
+      const at = Math.min(Math.max((e.clientX - box.left) / box.width, 0), .999);
+      head.style.left = at * 100 + "%";
+      const now = Math.floor(at * 4) - 1; // -1 là ảnh bìa
+      frames.forEach((f, n) => f.classList.toggle("on", n === now && f.naturalWidth > 0));
+    });
+    a.addEventListener("pointerleave", () => frames && frames.forEach(f => f.classList.remove("on")));
+  };
 
   const card = (v, name, date, count) => {
     const a = el("a", "", "card");
@@ -72,6 +93,7 @@
       el("span", "Khách hàng: " + v.client)
     );
     a.append(pic, info);
+    scrub(a, pic, v.id);
     return a;
   };
 
@@ -91,7 +113,8 @@
       years: new Set(p.videos.map(v => v.date.slice(0, 4)))
     };
   });
-  let type = "";
+  const FIRST = 12; // số ô hiện ban đầu
+  let type = "", all = false;
 
   const render = () => {
     const year = $("year").value;
@@ -99,9 +122,19 @@
       .filter(i => (!type || i.types.has(type)) && (!year || i.years.has(year)))
       .map(i => i.node);
     if ($("sort").value === "old") list.reverse();
-    $("grid").replaceChildren(...list);
+    const hidden = all || list.length <= FIRST + 3 ? 0 : list.length - FIRST;
+    $("grid").replaceChildren(...list.slice(0, list.length - hidden));
+    $("more").hidden = !hidden;
+    $("more").textContent = "Xem thêm " + hidden + " sản phẩm";
     $("empty").hidden = list.length > 0;
     [...$("types").children].forEach(b => b.setAttribute("aria-pressed", b.value === type));
+  };
+
+  const refilter = () => { all = false; render(); };
+  $("more").onclick = () => {
+    all = true;
+    render();
+    $("grid").children[FIRST].focus({ preventScroll: true });
   };
 
   const used = new Set(items.flatMap(i => [...i.types]));
@@ -109,13 +142,13 @@
     const b = el("button", t || "Tất cả");
     b.type = "button";
     b.value = t;
-    b.onclick = () => { type = t; render(); };
+    b.onclick = () => { type = t; refilter(); };
     $("types").append(b);
   });
 
   [...new Set(items.flatMap(i => [...i.years]))].sort().reverse()
     .forEach(y => $("year").append(new Option(y, y)));
-  $("year").onchange = $("sort").onchange = render;
+  $("year").onchange = $("sort").onchange = refilter;
   render();
 </script>
 </body>

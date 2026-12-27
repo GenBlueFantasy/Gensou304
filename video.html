@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="watch">
@@ -52,6 +52,10 @@
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.allowFullscreen = true;
     player.append(frame);
+    const stage = el("div", "", "stage");
+    const glow = thumb(v.id, "mqdefault");
+    glow.className = "glow";
+    stage.append(glow, player);
 
     const yt = el("a", "Xem trên YouTube", "yt");
     yt.href = "https://www.youtube.com/watch?v=" + v.id;
@@ -79,7 +83,7 @@
     detail.append(text, facts);
 
     const film = el("article");
-    film.append(player, el("h1", v.title), detail);
+    film.append(stage, el("h1", v.title), detail);
     main.append(film);
 
     if (isSeries) {

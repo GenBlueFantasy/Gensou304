@@ -3,13 +3,16 @@
   --text: #f2f2f2;
   --muted: #9b9b9b;
   --line: #262626;
-  --gap: 4px;
+  --gap: 16px;
+  --round: 10px;
+  --side: clamp(16px, 5vw, 96px);
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: #000;
   color: var(--text);
   font: 400 16px/1.6 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
@@ -46,14 +49,16 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   text-wrap: balance;
 }
 
+.page { width: min(1280px, 100% - 2 * var(--side)); margin: 0 auto; }
+
 h2 {
   margin: 0;
-  padding: 24px 24px 14px;
+  padding: 28px 0 14px;
   font-size: 20px;
   font-weight: 600;
   line-height: 1.4;
 }
-.featured + h2 { padding-top: 64px; padding-bottom: 4px; }
+.featured + h2 { padding-top: 72px; padding-bottom: 4px; }
 
 .bar {
   display: flex;
@@ -61,7 +66,7 @@ h2 {
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  padding: 0 24px 16px;
+  padding: 0 0 16px;
   font-size: 15px;
 }
 .types { display: flex; flex-wrap: wrap; gap: 4px 22px; }
@@ -93,7 +98,6 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
-  padding: 0 var(--gap);
 }
 
 /* Tiêu biểu trên màn hình nhỏ: 1 ô lớn, rồi 2 ô, rồi 3 ô */
@@ -102,10 +106,35 @@ h2 {
 .featured .card:nth-child(2), .featured .card:nth-child(3) { grid-column: span 3; }
 .featured .card:first-child { grid-column: 1 / -1; }
 
-.card { position: relative; display: block; overflow: hidden; }
-.pic { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #111; }
+.card { position: relative; display: block; }
+.pic { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--round); background: #111; }
 .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.card:focus-visible { outline-offset: -3px; }
+.card:focus-visible { border-radius: var(--round); }
+
+/* Khung hình và vạch playhead, hiện khi rê chuột ngang qua ô */
+.pic .frame { position: absolute; inset: 0; visibility: hidden; }
+.pic .frame.on { visibility: visible; }
+.head {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  opacity: 0;
+}
+.head::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  border: 6px solid transparent;
+  border-top: 8px solid #fff;
+  border-bottom: 0;
+}
+.card:hover .head { opacity: .9; }
 
 /* Nhãn số video, chỉ có ở ô là một series */
 .count {
@@ -122,24 +151,23 @@ h2 {
 .info strong { display: block; font-weight: 600; line-height: 1.4; }
 .info span { display: block; font-size: 14px; }
 
-/* Máy có chuột: rê chuột vào thì ảnh phóng nhẹ và chữ hiện ở góc trái dưới */
+/* Máy có chuột: rê chuột vào thì chữ hiện ở góc trái dưới */
 @media (hover: hover) {
-  .pic img { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
   .info {
     position: absolute;
     inset: 0;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 20px 24px;
-    background: linear-gradient(to top, rgba(0, 0, 0, .95), rgba(0, 0, 0, .86) 42%, rgba(0, 0, 0, .1) 88%);
+    padding: 16px 18px;
+    border-radius: var(--round);
+    background: linear-gradient(to top, rgba(0, 0, 0, .95), rgba(0, 0, 0, .82) 38%, rgba(0, 0, 0, 0) 78%);
     opacity: 0;
     transition: opacity .25s ease;
   }
   .info strong { margin-bottom: 4px; text-wrap: balance; }
   .info span { color: #d0d0d0; }
   .card:hover .info, .card:focus-visible .info { opacity: 1; }
-  .card:hover .pic img, .card:focus-visible .pic img { transform: scale(1.04); }
 }
 
 /* Màn hình rộng: ô lớn chiếm 2 cột 2 hàng, 5 ô còn lại bao quanh */
@@ -148,14 +176,14 @@ h2 {
   .featured .card, .featured .card:nth-child(2), .featured .card:nth-child(3) { grid-column: auto; }
   .featured .card:first-child { grid-area: 1 / 1 / span 2 / span 2; }
   .featured .card:first-child .pic { height: 100%; aspect-ratio: auto; }
-  .featured .card:first-child .info { padding: 32px 36px; background: linear-gradient(to top, rgba(0, 0, 0, .95), rgba(0, 0, 0, .8) 24%, rgba(0, 0, 0, 0) 60%); }
+  .featured .card:first-child .info { padding: 26px 30px; background: linear-gradient(to top, rgba(0, 0, 0, .95), rgba(0, 0, 0, .8) 24%, rgba(0, 0, 0, 0) 60%); }
   .featured .card:first-child strong { font-size: 24px; }
 }
 
 /* Điện thoại, máy tính bảng: không rê chuột được nên chữ nằm dưới ảnh */
 @media (hover: none) {
   .grid, .featured { row-gap: 28px; }
-  .info { padding: 10px 12px 0; }
+  .info { padding: 10px 2px 0; }
   .info strong { font-size: 15px; }
   .info span { color: var(--muted); }
 }
@@ -165,9 +193,23 @@ h2 {
   .grid, .featured { grid-template-columns: minmax(0, 1fr); }
   .featured .card, .featured .card:nth-child(2), .featured .card:nth-child(3) { grid-column: auto; }
   .intro { padding: 32px 20px 8px; }
-  h2 { padding-left: 12px; padding-right: 12px; }
-  .bar { padding: 0 12px 16px; }
 }
+
+.more {
+  display: block;
+  margin: 32px auto 0;
+  padding: 10px 24px;
+  border: 1px solid #3a3a3a;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.more:hover { border-color: #fff; }
+.more:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+[hidden] { display: none; }
 
 footer {
   padding: 72px 24px 40px;
@@ -180,10 +222,10 @@ footer .chibi { padding: 5px; }
 /* ---------- Trang chi tiết ---------- */
 
 /* Rộng tối đa 1200px, và không cao quá màn hình để thấy trọn khung video */
-.watch { width: min(1200px, 100% - 48px, (100vh - 150px) * 16 / 9); min-width: min(640px, 100% - 48px); margin: 0 auto; }
+.watch { width: min(1120px, 100% - 2 * var(--side), (100vh - 170px) * 16 / 9); min-width: min(640px, 100% - 2 * var(--side)); margin: 0 auto; }
 
 /* Video thuộc series: thêm cột danh sách bên phải khung video */
-.watch.has-series { width: min(1560px, 100% - 48px, (100vh - 150px) * 16 / 9 + 392px); }
+.watch.has-series { width: min(1400px, 100% - 2 * var(--side), (100vh - 170px) * 16 / 9 + 392px); }
 .has-series main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 32px; align-items: start; }
 .has-series .nav { grid-column: 1 / -1; }
 
@@ -200,7 +242,7 @@ footer .chibi { padding: 5px; }
 }
 .series a:hover { background: #161616; }
 .series a[aria-current] { background: #222; }
-.series img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #111; }
+.series img { border-radius: 6px; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #111; }
 .series strong {
   display: -webkit-box;
   overflow: hidden;
@@ -214,7 +256,7 @@ footer .chibi { padding: 5px; }
 .series [aria-current] span { color: var(--text); }
 
 @media (max-width: 1100px) {
-  .watch.has-series { width: min(1200px, 100% - 48px); }
+  .watch.has-series { width: min(1120px, 100% - 2 * var(--side)); }
   .has-series main { grid-template-columns: minmax(0, 1fr); }
   .series { margin-top: 48px; }
 }
@@ -228,7 +270,20 @@ footer .chibi { padding: 5px; }
 }
 .home img { width: 40px; height: 40px; border-radius: 50%; }
 
-.player { aspect-ratio: 16 / 9; background: #111; }
+/* Ánh sáng quanh khung video, lấy màu từ ảnh bìa */
+.stage { position: relative; }
+.glow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(64px) saturate(1.5);
+  opacity: .5;
+  pointer-events: none;
+}
+.player { overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--round); background: #111; }
 .player iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 .watch h1 {
@@ -277,7 +332,8 @@ dd { margin: 0; }
 
 @media (max-width: 760px) {
   .watch, .watch.has-series { width: calc(100% - 32px); min-width: 0; }
-  .player { margin: 0 -16px; }
+  .stage { margin: 0 -16px; }
+  .player { border-radius: 0; }
   .detail { grid-template-columns: minmax(0, 1fr); }
   .nav { gap: 20px; }
 }
@@ -287,6 +343,5 @@ dd { margin: 0; }
 .watch:has(.missing) + footer .chibi { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .info, .pic img { transition: none; }
-  .card:hover .pic img, .card:focus-visible .pic img { transform: none; }
+  .info { transition: none; }
 }
