@@ -26,7 +26,7 @@
 </div>
 <footer id="foot"></footer>
 
-<script src="videos.js?v=6"></script>
+<script src="videos.js?v=7"></script>
 <script src="site.js?v=3"></script>
 <script>
   const main = document.getElementById("main");
@@ -71,7 +71,7 @@
       ["Khách hàng", v.client],
       ["Phát hành", showDate(v.date)],
       ["Editor", PROFILE.name],
-      ["Thực hiện", v.team !== false && (v.team || v.client.split(/,\s*/).map(c => TEAMS[c]).find(Boolean) || TEAMS.default)]
+      ["Đạo diễn, Quay phim và Biên kịch", v.team !== false && (v.team || v.client.split(/,\s*/).map(c => TEAMS[c]).find(Boolean) || TEAMS.default)]
     ].forEach(([k, val]) => {
       if (!val) return;
       const row = el("div");

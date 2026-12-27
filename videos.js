@@ -14,9 +14,8 @@
     cover  : true = tập tiêu biểu, lấy làm ảnh ở trang chủ. Mỗi series chỉ để ở một tập,
              muốn đổi thì chuyển dòng này sang tập khác. Không ghi thì web lấy tập mới nhất.
     featured : số thứ tự ở mục "Tiêu biểu" đầu trang chủ, số 1 là ô lớn. Bố cục đẹp nhất khi có đủ 6 video.
-    team   : ghi đội ngũ riêng cho video đó, bỏ trống thì web tự lấy
-             theo khách hàng ở mục TEAMS bên dưới.
-             Video tự làm một mình thì ghi team: false để ẩn dòng "Thực hiện"
+    team   : ghi đội ngũ riêng cho video đó, bỏ trống thì web lấy theo mục TEAMS bên dưới.
+             Video tự làm một mình thì ghi team: false để ẩn dòng này
 
   Web tự xếp theo ngày, nên thêm video mới vào chỗ nào trong danh sách cũng được.
 */
@@ -26,6 +25,7 @@ const PROFILE = {
   bio: "Editor với chút tài mọn cùng niềm vui nho nhỏ khi chỉnh sửa/dựng phim"
 };
 
+// Dòng "Đạo diễn, Quay phim và Biên kịch" ở trang chi tiết, web tự chọn theo khách hàng
 const TEAMS = {
   "VNG": "Đội ngũ media 500Bros, đội ngũ VNG và các thành viên out-source",
   "default": "Đội ngũ media 500Bros và các thành viên out-source"
