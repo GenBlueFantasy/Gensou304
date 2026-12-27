@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="intro">
@@ -19,38 +19,70 @@
   <p id="bio"></p>
 </header>
 
+<div class="bar">
+  <div class="years" id="years" role="group" aria-label="Lọc theo năm"></div>
+  <label>Sắp xếp
+    <select id="sort">
+      <option value="new">Mới nhất trước</option>
+      <option value="old">Cũ nhất trước</option>
+    </select>
+  </label>
+</div>
+
 <main class="grid" id="grid"></main>
 
 <footer id="foot"></footer>
-
-<script src="videos.js"></script>
+<script src="videos.js?v=2"></script>
+<script src="site.js?v=2"></script>
 <script>
-  const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
-
-  document.getElementById("name").textContent = PROFILE.name;
   document.getElementById("bio").textContent = PROFILE.bio;
-  document.getElementById("foot").textContent = "© " + PROFILE.name;
 
-  VIDEOS.forEach((v, i) => {
-    const a = el("a");
-    a.className = "card";
-    a.href = "video.html?v=" + v.id;
+  const grid = document.getElementById("grid");
+  const sort = document.getElementById("sort");
+  const years = document.getElementById("years");
+  let year = "";
+
+  const cards = PRODUCTS.map((p, i) => {
+    const count = p.videos.length;
+    const a = el("a", "", "card");
+    a.href = "video.html?v=" + p.cover.id;
     a.target = "_blank";
     a.rel = "noopener";
 
-    const img = el("img");
+    const img = thumb(p.cover.id, "maxresdefault");
     if (i > 5) img.loading = "lazy";
     img.width = 1280; img.height = 720;
-    img.alt = "";
-    img.src = "https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg";
 
-    const info = el("div");
-    info.className = "info";
-    info.append(el("strong", v.title), el("span", v.type), el("span", "Khách hàng: " + v.client));
+    const info = el("div", "", "info");
+    info.append(
+      el("strong", p.name),
+      el("span", p.cover.type),
+      el("span", "Khách hàng: " + p.cover.client),
+      el("span", showDate(p.date))
+    );
 
-    a.append(img, info);
-    document.getElementById("grid").append(a);
+    a.append(img);
+    if (count > 1) a.append(el("span", count + " video", "count"));
+    a.append(info);
+    return { node: a, years: new Set(p.videos.map(v => v.date.slice(0, 4))) };
   });
+
+  const render = () => {
+    const list = cards.filter(c => !year || c.years.has(year)).map(c => c.node);
+    if (sort.value === "old") list.reverse();
+    grid.replaceChildren(...list);
+    [...years.children].forEach(b => b.setAttribute("aria-pressed", b.value === year));
+  };
+
+  ["", ...new Set(cards.flatMap(c => [...c.years]))].sort((a, b) => !a ? -1 : !b ? 1 : b - a).forEach(y => {
+    const b = el("button", y || "Tất cả");
+    b.type = "button";
+    b.value = y;
+    b.onclick = () => { year = y; render(); };
+    years.append(b);
+  });
+  sort.onchange = render;
+  render();
 </script>
 </body>
 </html>

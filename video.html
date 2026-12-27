@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="watch">
@@ -19,26 +19,21 @@
 </div>
 <footer id="foot"></footer>
 
-<script src="videos.js"></script>
+<script src="videos.js?v=2"></script>
+<script src="site.js?v=2"></script>
 <script>
-  const el = (tag, text, cls) => {
-    const n = document.createElement(tag);
-    if (text) n.textContent = text;
-    if (cls) n.className = cls;
-    return n;
-  };
   const main = document.getElementById("main");
-  document.getElementById("name").textContent = PROFILE.name;
-  document.getElementById("foot").textContent = "© " + PROFILE.name;
-
-  const i = VIDEOS.findIndex(v => v.id === new URLSearchParams(location.search).get("v"));
+  const id = new URLSearchParams(location.search).get("v");
+  const i = PRODUCTS.findIndex(p => p.videos.some(v => v.id === id));
 
   if (i < 0) {
     const back = el("a", "Về trang chủ", "yt");
     back.href = "./";
     main.append(el("h1", "Không tìm thấy video này"), el("p", "Đường dẫn có thể đã bị thiếu hoặc video đã được gỡ khỏi web."), back);
   } else {
-    const v = VIDEOS[i];
+    const product = PRODUCTS[i];
+    const isSeries = product.videos.length > 1;
+    const v = product.videos.find(x => x.id === id);
     document.title = v.title + " | " + PROFILE.name;
 
     const player = el("div", "", "player");
@@ -60,11 +55,13 @@
     const facts = el("dl");
     [
       ["Thể loại", v.type],
+      ["Series", isSeries && product.name],
       ["Khách hàng", v.client],
-      ["Phát hành", v.date.split("-").reverse().join("/")],
+      ["Phát hành", showDate(v.date)],
       ["Editor", PROFILE.name],
       ["Thực hiện", v.team || TEAMS[v.client] || TEAMS.default]
     ].forEach(([k, val]) => {
+      if (!val) return;
       const row = el("div");
       row.append(el("dt", k), el("dd", val));
       facts.append(row);
@@ -73,16 +70,38 @@
     const detail = el("div", "", "detail");
     detail.append(text, facts);
 
+    const film = el("article");
+    film.append(player, el("h1", v.title), detail);
+    main.append(film);
+
+    if (isSeries) {
+      document.querySelector(".watch").classList.add("has-series");
+      const side = el("aside", "", "series");
+      side.append(el("h2", product.name), el("p", product.videos.length + " video cùng series"));
+      // Trong series thì xếp từ tập đầu đến tập cuối
+      [...product.videos].reverse().forEach(x => {
+        const a = el("a");
+        a.href = "video.html?v=" + x.id;
+        if (x === v) a.setAttribute("aria-current", "page");
+        const img = thumb(x.id, "mqdefault");
+        img.width = 320; img.height = 180;
+        const label = el("div");
+        label.append(el("strong", x.title), el("span", x === v ? "Đang xem" : showDate(x.date)));
+        a.append(img, label);
+        side.append(a);
+      });
+      main.append(side);
+    }
+
     const nav = el("nav", "", "nav");
-    [[i - 1, "Video trước", "prev"], [i + 1, "Video tiếp theo", "next"]].forEach(([n, label, cls]) => {
-      if (!VIDEOS[n]) return;
+    [[i - 1, "Sản phẩm trước", "prev"], [i + 1, "Sản phẩm tiếp theo", "next"]].forEach(([n, label, cls]) => {
+      if (!PRODUCTS[n]) return;
       const a = el("a", "", cls);
-      a.href = "video.html?v=" + VIDEOS[n].id;
-      a.append(el("small", label), VIDEOS[n].title);
+      a.href = "video.html?v=" + PRODUCTS[n].cover.id;
+      a.append(el("small", label), PRODUCTS[n].name);
       nav.append(a);
     });
-
-    main.append(player, el("h1", v.title), detail, nav);
+    main.append(nav);
   }
 </script>
 </body>
