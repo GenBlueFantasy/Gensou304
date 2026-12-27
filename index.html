@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gensou304 | Video Editor</title>
+<meta name="description" content="Editor với chút tài mọn cùng niềm vui nho nhỏ khi chỉnh sửa/dựng phim">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="intro">
+  <img src="avatar.jpg" width="168" height="168" alt="Ảnh đại diện">
+  <h1 id="name"></h1>
+  <p id="bio"></p>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<footer id="foot"></footer>
+
+<script src="videos.js"></script>
+<script>
+  const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
+
+  document.getElementById("name").textContent = PROFILE.name;
+  document.getElementById("bio").textContent = PROFILE.bio;
+  document.getElementById("foot").textContent = "© " + PROFILE.name;
+
+  VIDEOS.forEach((v, i) => {
+    const a = el("a");
+    a.className = "card";
+    a.href = "video.html?v=" + v.id;
+    a.target = "_blank";
+    a.rel = "noopener";
+
+    const img = el("img");
+    if (i > 5) img.loading = "lazy";
+    img.width = 1280; img.height = 720;
+    img.alt = "";
+    img.src = "https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg";
+
+    const info = el("div");
+    info.className = "info";
+    info.append(el("strong", v.title), el("span", v.type), el("span", "Khách hàng: " + v.client));
+
+    a.append(img, info);
+    document.getElementById("grid").append(a);
+  });
+</script>
+</body>
+</html>

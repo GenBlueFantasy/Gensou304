@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gensou304 | Video Editor</title>
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="watch">
+  <a class="home" href="./"><img src="avatar.jpg" width="40" height="40" alt=""><span id="name"></span></a>
+  <main id="main"></main>
+</div>
+<footer id="foot"></footer>
+
+<script src="videos.js"></script>
+<script>
+  const el = (tag, text, cls) => {
+    const n = document.createElement(tag);
+    if (text) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  };
+  const main = document.getElementById("main");
+  document.getElementById("name").textContent = PROFILE.name;
+  document.getElementById("foot").textContent = "© " + PROFILE.name;
+
+  const i = VIDEOS.findIndex(v => v.id === new URLSearchParams(location.search).get("v"));
+
+  if (i < 0) {
+    const back = el("a", "Về trang chủ", "yt");
+    back.href = "./";
+    main.append(el("h1", "Không tìm thấy video này"), el("p", "Đường dẫn có thể đã bị thiếu hoặc video đã được gỡ khỏi web."), back);
+  } else {
+    const v = VIDEOS[i];
+    document.title = v.title + " | " + PROFILE.name;
+
+    const player = el("div", "", "player");
+    const frame = el("iframe");
+    frame.src = "https://www.youtube.com/embed/" + v.id + "?rel=0";
+    frame.title = v.title;
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
+    player.append(frame);
+
+    const yt = el("a", "Xem trên YouTube", "yt");
+    yt.href = "https://www.youtube.com/watch?v=" + v.id;
+    yt.target = "_blank";
+    yt.rel = "noopener";
+    const text = el("div");
+    text.append(el("p", v.desc), yt);
+
+    const facts = el("dl");
+    [
+      ["Thể loại", v.type],
+      ["Khách hàng", v.client],
+      ["Phát hành", v.date.split("-").reverse().join("/")],
+      ["Editor", PROFILE.name],
+      ["Thực hiện", v.team || TEAMS[v.client] || TEAMS.default]
+    ].forEach(([k, val]) => {
+      const row = el("div");
+      row.append(el("dt", k), el("dd", val));
+      facts.append(row);
+    });
+
+    const detail = el("div", "", "detail");
+    detail.append(text, facts);
+
+    const nav = el("nav", "", "nav");
+    [[i - 1, "Video trước", "prev"], [i + 1, "Video tiếp theo", "next"]].forEach(([n, label, cls]) => {
+      if (!VIDEOS[n]) return;
+      const a = el("a", "", cls);
+      a.href = "video.html?v=" + VIDEOS[n].id;
+      a.append(el("small", label), VIDEOS[n].title);
+      nav.append(a);
+    });
+
+    main.append(player, el("h1", v.title), detail, nav);
+  }
+</script>
+</body>
+</html>
