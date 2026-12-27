@@ -5,7 +5,7 @@
     id     : mã video YouTube (phần sau "watch?v=")
     title  : tiêu đề
     type   : thể loại
-    client : khách hàng
+    client : khách hàng, nhiều khách hàng thì cách nhau bằng dấu phẩy: "VNG, LG"
     date   : ngày đăng trên YouTube theo giờ Việt Nam (năm-tháng-ngày)
     desc   : mô tả ở trang chi tiết
 
@@ -42,7 +42,7 @@ const VIDEOS = [
     id: "XN-WinJQJVE",
     title: "Fight To Win | Chương cuối: Phong vân hội tụ, chí lớn tung hoành",
     type: "Documentary",
-    client: "VNG",
+    client: "VNG, NetEase, VIRESA",
     date: "2026-09-24",
     series: "Fight To Win",
     desc: "Chương cuối của Fight To Win: đội hình 521 lần đầu khoác áo đội tuyển quốc gia Việt Nam bộ môn NARAKA: Bladepoint, trên đường đến ASIAD 20."
@@ -51,7 +51,7 @@ const VIDEOS = [
     id: "GzsIPdAzT0Q",
     title: "Fight To Win | Chương giữa: Đêm trường cô quạnh, vọng cố hương",
     type: "Documentary",
-    client: "VNG",
+    client: "VNG, NetEase, VIRESA",
     date: "2026-09-22",
     series: "Fight To Win",
     desc: "Chương giữa của Fight To Win: áp lực thi đấu và những ngày tháng xa nhà của các tuyển thủ NARAKA: Bladepoint trẻ."
@@ -60,7 +60,7 @@ const VIDEOS = [
     id: "PreHgmQVZsY",
     title: "Fight To Win | Chương đầu: Tha hương lập nghiệp, vinh quang hiển hách",
     type: "Documentary",
-    client: "VNG",
+    client: "VNG, NetEase, VIRESA",
     date: "2026-09-18",
     series: "Fight To Win",
     cover: true,
@@ -78,7 +78,7 @@ const VIDEOS = [
     id: "E6ecBkOnVQM",
     title: "THE ROAD TO THE PNC MOUNTAIN - EPISODE 3 | The Limit",
     type: "Show",
-    client: "PUBG",
+    client: "PUBG, KRAFTON",
     date: "2026-06-16",
     series: "Đường Lên Đỉnh PNC 2026",
     desc: "Tập 3 của gameshow Đường Lên Đỉnh PNC 2026 (bản tiếng Anh), nơi các tuyển thủ PUBG hàng đầu Việt Nam rời bàn phím để bước vào những thử thách thể lực và đấu trí."
@@ -87,7 +87,7 @@ const VIDEOS = [
     id: "yJWRNJ6-108",
     title: "ĐƯỜNG LÊN ĐỈNH PNC 2026 - TẬP 1 | HAI KẺ MỘNG MƠ",
     type: "Show",
-    client: "PUBG",
+    client: "PUBG, KRAFTON",
     date: "2026-06-02",
     series: "Đường Lên Đỉnh PNC 2026",
     cover: true,
@@ -331,7 +331,7 @@ const VIDEOS = [
     id: "wWJvMd4zMk8",
     title: "PENGU'S LOBBY: CỜ THỦ PENGU LỘ DIỆN",
     type: "Promotion Tease",
-    client: "VNG",
+    client: "VNG, LG",
     date: "2024-07-01",
     desc: "Video quảng bá Pengu's Lobby, sự kiện offline của Đấu Trường Chân Lý tại Another Saigon, TP. Hồ Chí Minh."
   },
@@ -531,7 +531,7 @@ const VIDEOS = [
     id: "wnf6IeYvKj0",
     title: "SOFM - CHẶNG ĐƯỜNG MỚI | ASIAD 19 | Liên Minh Huyền Thoại",
     type: "Documentary",
-    client: "VNG",
+    client: "VNG, VIRESA",
     date: "2023-09-24",
     series: "ASIAD 19 - Liên Minh Huyền Thoại",
     desc: "SofM trên cương vị mới: huấn luyện viên đội tuyển Liên Minh Huyền Thoại Việt Nam tại ASIAD 19."
@@ -540,7 +540,7 @@ const VIDEOS = [
     id: "AshnUCfhbOc",
     title: "HÀNH TRÌNH ĐẾN VỚI ASIAD 19 | Liên Minh Huyền Thoại",
     type: "Documentary",
-    client: "VNG",
+    client: "VNG, VIRESA",
     date: "2023-09-21",
     series: "ASIAD 19 - Liên Minh Huyền Thoại",
     cover: true,
