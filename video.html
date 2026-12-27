@@ -26,7 +26,7 @@
 </div>
 <footer id="foot"></footer>
 
-<script src="videos.js?v=7"></script>
+<script src="videos.js?v=8"></script>
 <script src="site.js?v=3"></script>
 <script>
   const main = document.getElementById("main");
@@ -91,7 +91,7 @@
       const side = el("aside", "", "series");
       side.append(el("h2", product.name), el("p", product.videos.length + " video cùng series"));
       // Trong series thì xếp từ tập đầu đến tập cuối
-      [...product.videos].reverse().forEach(x => {
+      [...product.videos].reverse().sort((a, b) => a.ep && b.ep ? a.ep - b.ep : 0).forEach(x => {
         const a = el("a");
         a.href = "video.html?v=" + x.id;
         if (x === v) a.setAttribute("aria-current", "page");

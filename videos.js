@@ -13,6 +13,7 @@
     series : tên series. Các video ghi tên GIỐNG HỆT nhau sẽ gom thành một ô ở trang chủ.
     cover  : true = tập tiêu biểu, lấy làm ảnh ở trang chủ. Mỗi series chỉ để ở một tập,
              muốn đổi thì chuyển dòng này sang tập khác. Không ghi thì web lấy tập mới nhất.
+    ep     : số tập, chỉ cần ghi khi ngày đăng không đúng thứ tự tập (đã ghi thì ghi cho cả series).
     featured : số thứ tự ở mục "Tiêu biểu" đầu trang chủ, số 1 là ô lớn. Bố cục đẹp nhất khi có đủ 6 video.
     team   : ghi đội ngũ riêng cho video đó, bỏ trống thì web lấy theo mục TEAMS bên dưới.
              Video tự làm một mình thì ghi team: false để ẩn dòng này
@@ -444,6 +445,47 @@ const VIDEOS = [
     series: "VCS 2024 Mùa Xuân - Gáy Đi Đợi Chi",
     cover: true,
     desc: "Màn đấu khẩu giữa Vikings Esports và GAM Esports trước trận tâm điểm của hai đội tại VCS 2024 Mùa Xuân."
+  },
+  {
+    id: "YAXinA1PRDc",
+    title: "GWEN - Nỗi khiếp sợ đường trên ở WRL A2 | Break The Meta #5",
+    type: "Analysis",
+    client: "VNG",
+    date: "2024-01-28",
+    series: "Break The Meta",
+    ep: 5,
+    desc: "Tập 5 của series Break The Meta, phân tích lựa chọn Gwen đường trên của KTRY.Ratel tại Wild Rift League-Asia 2, giải đấu Tốc Chiến khu vực Châu Á."
+  },
+  {
+    id: "pBhxPGwpmng",
+    title: "ĐỘC LẠ Nautilus Full AP: tuyển thủ WRL A2 cũng phải khóc thét | Break The Meta #4",
+    type: "Analysis",
+    client: "VNG",
+    date: "2024-01-16",
+    series: "Break The Meta",
+    ep: 4,
+    desc: "Tập 4 của series Break The Meta, phân tích lối chơi Nautilus full AP của NAOS.FATE tại Wild Rift League-Asia 2."
+  },
+  {
+    id: "ILAg5KdLV3s",
+    title: "Yasuo ở đấu trường chuyên nghiệp, tại sao không? | Break The Meta #2",
+    type: "Analysis",
+    client: "VNG",
+    date: "2023-12-29",
+    series: "Break The Meta",
+    ep: 2,
+    cover: true,
+    desc: "Tập 2 của series Break The Meta, phân tích lựa chọn Yasuo của CES.BMM tại Wild Rift League-Asia 2."
+  },
+  {
+    id: "iU5NgDkEQUk",
+    title: "Nilah NOVA.Long - Xạ thủ hệ chiến cho vị trí đi rừng | Break The Meta #3",
+    type: "Analysis",
+    client: "VNG",
+    date: "2023-12-20",
+    series: "Break The Meta",
+    ep: 3,
+    desc: "Tập 3 của series Break The Meta, phân tích lựa chọn Nilah đi rừng của NOVA.Long tại Wild Rift League-Asia 2."
   },
   {
     id: "GIFtykKqbFA",
