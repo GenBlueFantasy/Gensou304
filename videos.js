@@ -15,7 +15,8 @@
              muốn đổi thì chuyển dòng này sang tập khác. Không ghi thì web lấy tập mới nhất.
     featured : số thứ tự ở mục "Tiêu biểu" đầu trang chủ, số 1 là ô lớn. Bố cục đẹp nhất khi có đủ 6 video.
     team   : ghi đội ngũ riêng cho video đó, bỏ trống thì web tự lấy
-             theo khách hàng ở mục TEAMS bên dưới
+             theo khách hàng ở mục TEAMS bên dưới.
+             Video tự làm một mình thì ghi team: false để ẩn dòng "Thực hiện"
 
   Web tự xếp theo ngày, nên thêm video mới vào chỗ nào trong danh sách cũng được.
 */
@@ -56,6 +57,7 @@ const VIDEOS = [
     type: "Promotion Tease",
     client: "VNG",
     date: "2026-10-13",
+    team: false,
     desc: "Video trước thềm chung kết VCS 2026, đưa người xem trở về thời hoàng kim của giải đấu và chào đón diện mạo mới của VCS vào năm 2027."
   },
   {
@@ -347,6 +349,7 @@ const VIDEOS = [
     type: "Promotion Tease",
     client: "VNG",
     date: "2024-08-05",
+    team: false,
     featured: 1,
     desc: "Video quảng bá VCS 2024 Mùa Hè, nhìn lại hơn 10 năm của giải đấu cùng những người đã gắn bó với nó."
   },
