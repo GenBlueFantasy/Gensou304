@@ -51,6 +51,14 @@ const VIDEOS = [
     desc: "Recap Games ON: Hải Phòng 2026, lần đầu tiên tuyển thủ Liên Minh Huyền Thoại và Đấu Trường Chân Lý của Giải Vô địch Quốc gia Thể thao Điện tử Việt Nam tranh tài trên cùng một sân khấu."
   },
   {
+    id: "X9i1NfnAdQQ",
+    title: "VCS Rewind - Trở về thời hoàng kim | VCS 2026 Finals",
+    type: "Promotion Tease",
+    client: "VNG",
+    date: "2026-10-13",
+    desc: "Video trước thềm chung kết VCS 2026, đưa người xem trở về thời hoàng kim của giải đấu và chào đón diện mạo mới của VCS vào năm 2027."
+  },
+  {
     id: "XN-WinJQJVE",
     title: "Fight To Win | Chương cuối: Phong vân hội tụ, chí lớn tung hoành",
     type: "Documentary",
